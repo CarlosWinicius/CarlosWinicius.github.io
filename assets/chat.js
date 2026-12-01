@@ -27,7 +27,9 @@
   var close = el('button', 'wc-close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', 'Fechar chat');
-  head.appendChild(title); head.appendChild(close);
+  var fresh = el('button', 'wc-new', 'Nova conversa');
+  fresh.type = 'button';
+  head.appendChild(title); head.appendChild(fresh); head.appendChild(close);
   var log = el('div', 'wc-log');
   log.setAttribute('aria-live', 'polite');
   var chips = el('div', 'wc-chips');
@@ -73,6 +75,24 @@
       .catch(function () { if (waiting) timer = setTimeout(poll, 3000); });
   }
 
+  function history() {
+    fetch(API + '/api/publico/widget/mensagens?visitante=' + encodeURIComponent(visitor))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var ms = d.mensagens || [];
+        ms.forEach(function (m) { seen[m.id] = 1; bubble(m.de, m.texto); });
+        if (ms.length) chips.hidden = true;
+      })
+      .catch(function () {});
+  }
+
+  function fallback() {
+    var b = bubble('assistente', 'Não consegui falar com o servidor agora. Veja a demonstração gravada do assistente:');
+    var a = el('a', 'wc-link', 'Abrir a demonstração');
+    a.href = 'https://www.wita.com.br/wita/'; a.target = '_blank'; a.rel = 'noopener';
+    b.appendChild(document.createElement('br')); b.appendChild(a);
+  }
+
   function send(text) {
     text = (text || '').trim();
     if (!text || waiting) return;
@@ -88,7 +108,7 @@
         if (!r.ok) throw new Error('Não consegui enviar agora. Tente de novo em instantes.');
         clearTimeout(timer); poll(false);
       })
-      .catch(function (e) { clearTimeout(slow); clearTimeout(giveUp); waiting = false; typing(false); mine.classList.add('wc-erro'); bubble('assistente', e.message || 'Falha de conexão.'); });
+      .catch(function (e) { clearTimeout(slow); clearTimeout(giveUp); waiting = false; typing(false); mine.classList.add('wc-erro'); if (e instanceof TypeError) fallback(); else bubble('assistente', e.message || 'Falha de conexão.'); });
   }
 
   function open() {
@@ -96,11 +116,21 @@
     if (!log.childNodes.length) {
       bubble('assistente', 'Oi! Eu sou a assistente da Wita. Consulto os documentos da imobiliária de demonstração e cito a fonte. Como posso ajudar?');
       fetch(API + '/api/publico/marca').catch(function () {}); // acorda o servidor
-      poll(true); // marca o histórico anterior como já visto
+      history();
     }
   }
+  fresh.onclick = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    visitor = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { localStorage.setItem(KEY, visitor); } catch (e) {}
+    seen = {}; waiting = false; clearTimeout(timer); log.textContent = ''; chips.hidden = false;
+    bubble('assistente', 'Conversa reiniciada. Como posso ajudar?'); input.focus();
+  };
+  function shut() { box.hidden = true; fab.hidden = false; fab.focus(); }
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape') shut(); });
   fab.onclick = open;
-  close.onclick = function () { box.hidden = true; fab.hidden = false; };
+  close.onclick = shut;
   form.onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); };
+  fetch(API + '/health', { mode: 'no-cors' }).catch(function () {}); // acorda o servidor (plano grátis dorme)
   document.querySelectorAll('[data-abrir-chat]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(); }); });
 })();
