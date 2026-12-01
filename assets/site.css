@@ -289,3 +289,6 @@ section { padding: 72px 0; }
 .wc-form button{border:0;border-radius:10px;padding:0 16px;background:var(--accent);color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
 .wc-note{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--muted);background:var(--surface)}
 @media (max-width:480px){.wc-fab span{display:none}.wc-fab{padding:14px}}
+
+.btn-app{padding:8px 18px;font-size:.92rem}
+@media (max-width:480px){.btn-app{padding:8px 12px;font-size:.85rem}}
