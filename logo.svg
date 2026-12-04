@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 40" width="184" height="80" role="img" aria-labelledby="t">
-  <title id="t">Wita</title>
-  <g fill="none" stroke="#0a3754" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M3 8 11 34 20 14 29 34 37 8"/>
-    <path d="M47 18V34"/>
-    <path d="M58 8V28Q58 34 64 34M52 18H65"/>
-    <circle cx="80" cy="26" r="8"/>
-    <path d="M88 18V34"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 88" role="img" aria-labelledby="title">
+  <title id="title">Wita</title>
+  <g fill="#144D43">
+    <path d="M4 24h26l17 34 13-21h24l8 13 24-44h27l5 8-40 67H84L72 63 59 81H31L4 30Z"/>
+    <path d="M167 29h17l10 31 11-31h16l11 31 11-31h17l-20 52h-16l-11-29-10 29h-16Z"/>
+    <path d="M269 29h16v52h-16zM269 9h16v14h-16z"/>
+    <path d="M302 15h16v14h14v13h-14v21q0 6 6 6 4 0 8-2v13q-6 3-13 3-17 0-17-17V42h-10V29h10Z"/>
+    <path fill-rule="evenodd" d="M342 35q10-8 24-8 14 0 14 19v35h-14v-5q-5 7-15 7-15 0-15-15 0-17 23-17h7v-3q0-8-8-8-7 0-15 5Zm24 26h-7q-9 0-9 6 0 5 6 5 10 0 10-9Z"/>
   </g>
-  <circle cx="47" cy="8" r="3.2" fill="#ea553e"/>
 </svg>

@@ -14,16 +14,16 @@
   var fab = el('button', 'wc-fab');
   fab.type = 'button';
   fab.setAttribute('aria-label', 'Abrir chat com o assistente da Wita');
-  fab.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Fale com a IA</span>';
+  fab.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Testar assistente</span>';
 
   var box = el('section', 'wc-box');
   box.hidden = true;
   box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-label', 'Chat com o assistente da Wita');
+  box.setAttribute('aria-label', 'Chat com o assistente virtual da Wita');
   var head = el('header', 'wc-head');
   var title = el('div', 'wc-title');
-  title.appendChild(el('strong', '', 'Assistente Wita'));
-  title.appendChild(el('small', '', 'IA que responde com base nos documentos da empresa'));
+  title.appendChild(el('strong', '', 'Assistente virtual Wita'));
+  title.appendChild(el('small', '', 'Responde com base nos documentos da empresa'));
   var close = el('button', 'wc-close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', 'Fechar chat');
@@ -114,7 +114,7 @@
   function open() {
     box.hidden = false; fab.hidden = true; input.focus();
     if (!log.childNodes.length) {
-      bubble('assistente', 'Oi! Eu sou a assistente da Wita. Consulto os documentos da imobiliária de demonstração e cito a fonte. Como posso ajudar?');
+      bubble('assistente', 'Olá! Sou a assistente virtual da Wita. Esta demonstração usa documentos fictícios e cita a fonte de cada resposta. Como posso ajudar?');
       fetch(API + '/api/publico/marca').catch(function () {}); // acorda o servidor
       history();
     }

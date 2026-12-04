@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <path d="M16 2C8.3 2 2 8 2 15.6S8.3 29 16 29c1.7 0 3.4-.3 4.9-.9L28 30l-2-6.5C28 21.2 30 18.600 30 15.600 30 8 24 2 16 2z" fill="#0a3754"/>
-  <path d="M8 11l3.500 10L16 13l4.500 8L24 11" fill="none" stroke="#fec604" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Símbolo Wita</title>
+  <rect width="160" height="160" rx="24" fill="#144D43"/>
+  <path d="M4 24h26l17 34 13-21h24l8 13 24-44h27l5 8-40 67H84L72 63 59 81H31L4 30Z" transform="translate(19 47) scale(.8)" fill="#FAF8F1"/>
 </svg>
