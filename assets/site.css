@@ -16,6 +16,7 @@
 
   --brand: var(--wita-pine);
   --brand-bg: var(--wita-pine);
+  --brand-border: var(--wita-pine);
   --brand-hover: var(--wita-pine-hover);
   --brand-ink: var(--wita-paper);
   --brand-soft: var(--wita-selected);
@@ -38,6 +39,7 @@
   :root:not([data-theme="light"]) {
     --brand: #6CC2AE;
     --brand-bg: #144D43;
+    --brand-border: #6CC2AE;
     --brand-hover: #1B6356;
     --brand-ink: #FAF8F1;
     --brand-soft: #1C352E;
@@ -57,6 +59,7 @@
 :root[data-theme="dark"] {
   --brand: #6CC2AE;
   --brand-bg: #144D43;
+  --brand-border: #6CC2AE;
   --brand-hover: #1B6356;
   --brand-ink: #FAF8F1;
   --brand-soft: #1C352E;
@@ -174,12 +177,12 @@ p { margin: 0 0 1em; }
 }
 .btn-primary {
   background: var(--brand-bg);
-  border-color: var(--brand-bg);
+  border-color: var(--brand-border);
   color: var(--brand-ink);
 }
 .btn-primary:hover {
   background: var(--brand-hover);
-  border-color: var(--brand-hover);
+  border-color: var(--brand-border);
   color: var(--brand-ink);
 }
 .btn-ghost {
@@ -387,11 +390,11 @@ section { padding: 68px 0; }
 .wc-fab {
   position: fixed; right: 18px; bottom: 18px; z-index: 50;
   display: flex; align-items: center; gap: 8px;
-  border: 1px solid var(--brand-bg); border-radius: var(--radius);
+  border: 1px solid var(--brand-border); border-radius: var(--radius);
   padding: 12px 18px; background: var(--brand-bg); color: var(--brand-ink);
   font: 600 15px/1 var(--wita-font-ui); box-shadow: var(--shadow); cursor: pointer;
 }
-.wc-fab:hover { background: var(--brand-hover); border-color: var(--brand-hover); }
+.wc-fab:hover { background: var(--brand-hover); border-color: var(--brand-border); }
 .wc-box {
   position: fixed; right: 18px; bottom: 18px; z-index: 51;
   width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 36px));
@@ -455,11 +458,11 @@ section { padding: 68px 0; }
   background: var(--bg); color: var(--text); font: inherit; font-size: 15px;
 }
 .wc-form button {
-  border: 0; border-radius: var(--radius); padding: 0 16px;
+  border: 1px solid var(--brand-border); border-radius: var(--radius); padding: 0 16px;
   background: var(--brand-bg); color: var(--brand-ink);
   font: 600 14px var(--wita-font-ui); cursor: pointer;
 }
-.wc-form button:hover { background: var(--brand-hover); }
+.wc-form button:hover { background: var(--brand-hover); border-color: var(--brand-border); }
 .wc-note { margin: 0; padding: 0 12px 10px; font-size: 11.5px; color: var(--muted); background: var(--surface); }
 .wc-link { color: var(--brand); font-weight: 600; }
 @media (max-width: 480px) { .wc-fab span { display: none; } .wc-fab { padding: 12px; } }
