@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261204-2">
+<link rel="stylesheet" href="assets/site.css?v=20261204-3">
 <script>(function(){var t;try{t=localStorage.getItem('wita-theme')}catch(e){}if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t)})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wita","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","url":"https://www.wita.com.br/","description":"Plataforma de atendimento no WhatsApp com a API oficial do WhatsApp Business, combinando assistente virtual e atendimento humano.","publisher":{"@type":"Organization","name":"CW Automações"}}</script>
 </head>
@@ -35,13 +35,13 @@
     <nav class="site-nav" id="site-nav" aria-label="Principal">
       <ul>
         <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#recursos">Recursos</a></li>
+        <li><a href="#produto">Produto</a></li>
         <li><a href="#seguranca">Segurança</a></li>
         <li><a href="#faq">Perguntas</a></li>
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-app" href="https://wita.onrender.com/" rel="noopener">Acessar o app</a>
+      <a class="header-app-link" href="https://wita.onrender.com/" rel="noopener">Acessar o app</a>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema"><svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -51,51 +51,167 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Wita · Atendimento</span>
+      <div class="hero-copy">
+        <span class="eyebrow">Wita · Plataforma de Atendimento</span>
         <h1 id="hero-title">Atendimento em ordem.</h1>
-        <p class="lead">A Wita ajuda equipes a organizar conversas, acompanhar retornos e dar continuidade ao atendimento no WhatsApp — unindo assistente virtual e pessoas no mesmo histórico.</p>
+        <p class="lead">Organize conversas do WhatsApp, acompanhe cada etapa no Quadro e dê visibilidade real para a gestão — unindo assistente virtual e equipe no mesmo histórico.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#chat" data-abrir-chat>Testar o assistente</a>
-          <a class="btn btn-ghost" href="https://wita.onrender.com/" rel="noopener">Acessar o app →</a>
+          <a class="link-secondary" href="https://wita.onrender.com/" rel="noopener">Acessar o app →</a>
         </div>
-        <p class="hero-note">API oficial do WhatsApp Business · Conformidade com a LGPD</p>
+        <p class="hero-note">API oficial do WhatsApp Business · Conformidade LGPD · Marca própria (White-label)</p>
       </div>
 
-      <div class="hero-board" role="img" aria-label="Exemplo do painel de fila e conversa da Wita: três contatos na fila com estados distintos e a conversa ativa pronta para assumir">
-        <div class="hb-queue" aria-hidden="true">
-          <div class="hb-col-head"><span>Fila de hoje</span><span>3</span></div>
-          <ul class="hb-list">
-            <li class="hb-item is-active">
-              <div class="hb-row"><strong>Marina Costa</strong><time>09:14</time></div>
-              <span class="hb-tag warn">Aguardando equipe</span>
-            </li>
-            <li class="hb-item">
-              <div class="hb-row"><strong>Rafael Nunes</strong><time>09:08</time></div>
-              <span class="hb-tag ok">Com assistente</span>
-            </li>
-            <li class="hb-item">
-              <div class="hb-row"><strong>Carla Mendes</strong><time>08:45</time></div>
-              <span class="hb-tag">Retorno 14h</span>
-            </li>
-          </ul>
+      <div class="hero-stage" data-hero-stage aria-label="Prévia interativa da plataforma Wita">
+        <div class="hs-bar" role="tablist" aria-label="Visões do painel Wita">
+          <button type="button" class="hs-tab is-active" role="tab" id="tab-conversas" aria-controls="panel-conversas" aria-selected="true" data-stage-tab="conversas">Conversas</button>
+          <button type="button" class="hs-tab" role="tab" id="tab-quadro" aria-controls="panel-quadro" aria-selected="false" tabindex="-1" data-stage-tab="quadro">Quadro</button>
+          <button type="button" class="hs-tab" role="tab" id="tab-gestao" aria-controls="panel-gestao" aria-selected="false" tabindex="-1" data-stage-tab="gestao">Gestão</button>
         </div>
-        <div class="hb-thread" aria-hidden="true">
-          <div class="hb-thread-head">
-            <div><strong>Marina Costa</strong><span>Pós-venda · WhatsApp oficial</span></div>
-            <span class="hb-action-chip">Assumir conversa</span>
+
+        <div class="hs-panel hs-conversas" id="panel-conversas" role="tabpanel" aria-labelledby="tab-conversas" data-stage-panel="conversas">
+          <div class="hb-queue">
+            <div class="hb-col-head"><span>Fila de hoje</span><span>3</span></div>
+            <div class="hb-list" role="listbox" aria-label="Contatos na fila">
+              <button type="button" class="hb-item is-active" role="option" aria-selected="true" data-stage-contact="0">
+                <span class="hb-row"><strong>Marina Costa</strong><time>09:14</time></span>
+                <span class="hb-tag warn">Aguardando equipe</span>
+              </button>
+              <button type="button" class="hb-item" role="option" aria-selected="false" data-stage-contact="1">
+                <span class="hb-row"><strong>Rafael Nunes</strong><time>09:08</time></span>
+                <span class="hb-tag ok">Com assistente</span>
+              </button>
+              <button type="button" class="hb-item" role="option" aria-selected="false" data-stage-contact="2">
+                <span class="hb-row"><strong>Carla Mendes</strong><time>08:45</time></span>
+                <span class="hb-tag">Retorno 14h</span>
+              </button>
+            </div>
+            <div class="hb-queue-foot"><span>SLA médio</span><strong>2m 10s</strong></div>
           </div>
-          <div class="hb-messages">
-            <div class="hb-msg in">Preciso alterar o horário de amanhã para depois das 15h.<small>09:12</small></div>
-            <div class="hb-msg out">Olá! Sou a assistente virtual. Já anotei sua preferência e encaminhei à equipe.<small>Assistente virtual · 09:13</small></div>
-            <div class="hb-divider">Encaminhado à equipe · 09:14</div>
+
+          <div class="hb-thread">
+            <div class="hb-thread-head">
+              <div>
+                <strong data-c-name>Marina Costa</strong>
+                <span data-c-meta>Pós-venda · Etapa: Em atendimento</span>
+              </div>
+              <span class="hb-action-chip" data-c-action>Assumir conversa</span>
+            </div>
+            <div class="hb-handoff" aria-label="Resumo automático do repasse">
+              <div><span>Intenção</span><strong data-c-intent>Remarcar horário</strong></div>
+              <div><span>Dados</span><strong data-c-data>Após 15h</strong></div>
+              <div><span>Motivo</span><strong data-c-reason>Solicitou equipe</strong></div>
+            </div>
+            <div class="hb-messages">
+              <div class="hb-msg in"><span data-c-in>Preciso alterar o horário de amanhã para depois das 15h.</span><small data-c-in-time>09:12</small></div>
+              <div class="hb-msg out"><span data-c-out>Olá! Sou a assistente virtual. Já anotei sua preferência e encaminhei à equipe.</span><small data-c-out-time>Assistente virtual · 09:13</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hs-panel hs-quadro" id="panel-quadro" role="tabpanel" aria-labelledby="tab-quadro" data-stage-panel="quadro" hidden>
+          <div class="hk-board">
+            <div class="hk-col">
+              <div class="hk-col-head"><span>Triagem</span><small>2</small></div>
+              <div class="hk-card">
+                <strong>Rafael Nunes</strong>
+                <span>Plano para 6 atendentes</span>
+                <span class="hb-tag ok">Com assistente</span>
+              </div>
+              <div class="hk-card">
+                <strong>Bruno Silva</strong>
+                <span>Dúvida sobre cobertura</span>
+                <span class="hb-tag">API oficial</span>
+              </div>
+            </div>
+            <div class="hk-col">
+              <div class="hk-col-head"><span>Em atendimento</span><small>2</small></div>
+              <div class="hk-card">
+                <strong>Marina Costa</strong>
+                <span>Remarcar para após 15h</span>
+                <span class="hb-tag warn">Aguardando equipe</span>
+              </div>
+              <div class="hk-card">
+                <strong>Lucas Almeida</strong>
+                <span>Troca de pedido #482</span>
+                <span class="hb-tag">Com Ana</span>
+              </div>
+            </div>
+            <div class="hk-col">
+              <div class="hk-col-head"><span>Retorno agendado</span><small>2</small></div>
+              <div class="hk-card">
+                <strong>Carla Mendes</strong>
+                <span>Consulta quinta 14h</span>
+                <span class="hb-tag ok">Lembrete 24h ativo</span>
+              </div>
+              <div class="hk-card">
+                <strong>Paula Rocha</strong>
+                <span>Retorno proposta comercial</span>
+                <span class="hb-tag ok">Lembrete 24h ativo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hs-panel hs-gestao" id="panel-gestao" role="tabpanel" aria-labelledby="tab-gestao" data-stage-panel="gestao" hidden>
+          <div class="hg-kpis">
+            <div class="hg-kpi">
+              <span>Autonomia IA</span>
+              <strong>84%</strong>
+              <small>Resolvidos sem fila</small>
+            </div>
+            <div class="hg-kpi">
+              <span>TMR hoje</span>
+              <strong>2m 14s</strong>
+              <small>Tempo médio de resposta</small>
+            </div>
+            <div class="hg-kpi">
+              <span>No SLA</span>
+              <strong>96%</strong>
+              <small>Meta operacional 95%</small>
+            </div>
+          </div>
+          <div class="hg-radar">
+            <div class="hg-radar-head">Radar de fila crítica e base</div>
+            <div class="hg-row">
+              <div><strong>1 conversa acima do SLA</strong><span>Marina Costa · aguardando equipe há 12 min</span></div>
+              <span class="hb-action-chip">Atribuir</span>
+            </div>
+            <div class="hg-row">
+              <div><strong>Lacuna da IA detectada</strong><span>Política de trocas · 3 perguntas sem fonte na base</span></div>
+              <span class="hb-tag">Revisar base</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="como-funciona" class="section-alt" aria-labelledby="como-title">
+  <section id="produto" class="section-alt" aria-labelledby="produto-title">
+    <div class="container">
+      <div class="split-axis">
+        <div class="split-head">
+          <span class="eyebrow">Visão por papel</span>
+          <h2 id="produto-title">Clareza para quem gere. Foco para quem atende.</h2>
+        </div>
+        <div class="role-cards">
+          <article class="role-card">
+            <h3>Para a Gestão</h3>
+            <p>Dashboard executivo com volume, TMR, resolução IA vs. equipe, conversão por etapa do Quadro, radar de fila crítica e lacunas da IA para melhorar a base toda semana.</p>
+          </article>
+          <article class="role-card">
+            <h3>Para o Colaborador</h3>
+            <p>Meu Painel focado em responder agora: fila Minhas e Sem dono com assumir em 1 clique, resumo automático do repasse, notas internas da equipe e respostas rápidas por /atalho.</p>
+          </article>
+        </div>
+      </div>
+      <div class="whitelabel-strip">
+        <strong>White-label real:</strong> o painel veste o logo, as cores e a voz da sua empresa — pronto para clínicas, comércio, imobiliárias, escolas e serviços.
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona" aria-labelledby="como-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Como funciona</span>
@@ -108,18 +224,18 @@
           <p>Integre o WhatsApp da empresa pelo cadastro incorporado da Meta na API oficial do WhatsApp Business. A conta, o número e o histórico continuam pertencendo à empresa.</p>
         </li>
         <li class="step-row">
-          <div class="step-title"><span class="step-num">02</span><h3>Organize a triagem inicial</h3></div>
-          <p>A assistente virtual se identifica desde o início, responde dúvidas com base nos documentos da empresa e coleta as informações essenciais antes de encaminhar.</p>
+          <div class="step-title"><span class="step-num">02</span><h3>A assistente faz a triagem com base nos seus documentos</h3></div>
+          <p>A assistente virtual se identifica desde o início, responde dúvidas com base nos documentos da empresa, coleta os dados essenciais e respeita as regras definidas pela gestão.</p>
         </li>
         <li class="step-row">
-          <div class="step-title"><span class="step-num">03</span><h3>Continue sem perder contexto</h3></div>
-          <p>Quando o pedido exige atenção humana, a conversa entra na fila certa com todo o histórico registrado, pronta para a equipe assumir e confirmar o retorno.</p>
+          <div class="step-title"><span class="step-num">03</span><h3>A equipe assume com resumo e acompanha no Quadro</h3></div>
+          <p>Quando o pedido exige atenção humana, o repasse chega com resumo de 3 linhas de contexto, movimentação por etapa no Quadro e retorno confirmado.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section id="recursos" aria-labelledby="recursos-title">
+  <section id="recursos" class="section-alt" aria-labelledby="recursos-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Recursos</span>
@@ -128,108 +244,96 @@
       </div>
       <div class="features-editorial">
         <article class="feature-lead">
-          <h3>Assistente virtual e equipe no mesmo histórico</h3>
-          <p>A assistente virtual conduz a triagem inicial, cita a fonte quando consulta documentos e encaminha para um atendente sem obrigar o cliente a repetir o assunto.</p>
+          <h3>Quadro de etapas e conversas sempre sincronizados</h3>
+          <p>Mover um contato no Quadro atualiza a conversa em tempo real e dispara automações aprovadas por coluna, sem retrabalho entre planilhas e mensagens.</p>
         </article>
         <article class="feature-item">
           <h3>Modelos aprovados pela Meta</h3>
           <p>Envie confirmações, lembretes e retornos com modelos aprovados, seguindo as regras da API oficial para mensagens iniciadas pela empresa.</p>
         </article>
         <article class="feature-item">
-          <h3>Histórico contínuo por contato</h3>
-          <p>Cada mensagem, encaminhamento e retorno fica registrado em ordem, com quem atendeu e em qual horário.</p>
-        </article>
-        <article class="feature-item">
           <h3>Transcrição automática de áudio</h3>
           <p>Mensagens de voz aparecem transcritas na linha do tempo para a equipe ler e responder sem precisar ouvir cada gravação.</p>
         </article>
         <article class="feature-item">
-          <h3>Filas por setor e status claro</h3>
-          <p>Separe conversas por assunto e acompanhe em segundos o que está com a assistente, aguardando equipe ou agendado para retorno.</p>
+          <h3>Histórico contínuo e notas internas</h3>
+          <p>Cada mensagem, encaminhamento, nota interna da equipe e retorno fica registrado em ordem, com quem atendeu e em qual horário.</p>
+        </article>
+        <article class="feature-item">
+          <h3>White-label com a marca da sua empresa</h3>
+          <p>Personalize logo, paleta e identidade do painel para entregar uma operação própria, mantendo a consistência visual em toda a jornada.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="para-quem" class="section-alt" aria-labelledby="para-quem-title">
-    <div class="container who-grid">
-      <div class="who-lead">
-        <span class="eyebrow">Para quem é</span>
-        <h2 id="para-quem-title">Para equipes que atendem pelo WhatsApp todos os dias</h2>
-        <p>Quando o volume de mensagens cresce, o maior custo não é responder devagar — é perder quem ficou sem retorno.</p>
-      </div>
-      <ul class="who-list">
-        <li><strong>Clínicas e consultórios</strong><span>Confirmações de agenda, remarcações e triagem inicial sem sobrecarregar a recepção.</span></li>
-        <li><strong>Comércio e pós-venda</strong><span>Dúvidas de pedido, prazos de entrega e trocas encaminhadas com histórico completo.</span></li>
-        <li><strong>Imobiliárias</strong><span>Qualificação de interessados, organização de visitas e repasse objetivo ao corretor.</span></li>
-        <li><strong>Escolas e serviços</strong><span>Informações de matrícula, horários e avisos organizados em um único número.</span></li>
-      </ul>
-    </div>
-  </section>
-
   <section id="seguranca" aria-labelledby="seguranca-title">
-    <div class="container security-grid">
-      <div class="section-head">
-        <span class="eyebrow">Segurança e privacidade</span>
-        <h2 id="seguranca-title">Os dados dos seus clientes tratados com cuidado</h2>
-        <p>A Wita trata os dados das conversas em nome da sua empresa, seguindo a Lei Geral de Proteção de Dados (LGPD) e as políticas da Meta para a plataforma do WhatsApp Business.</p>
-        <p><a href="privacidade.html">Leia a Política de Privacidade</a></p>
-      </div>
-      <ul class="checklist">
-        <li><p><strong>Conformidade com a LGPD.</strong> Tratamos dados apenas para as finalidades do atendimento e respeitamos os direitos de acesso, correção e exclusão.</p></li>
-        <li><p><strong>Conversas não treinam modelos de terceiros.</strong> As mensagens são processadas só para gerar a resposta do atendimento.</p></li>
-        <li><p><strong>Proteção no armazenamento.</strong> Servidores com controle de acesso, criptografia em trânsito e registro de acessos.</p></li>
-        <li><p><strong>API oficial como caminho principal.</strong> A operação comercial recomendada usa a API oficial do WhatsApp Business (WhatsApp Business Platform), em conformidade com as políticas da Meta.</p></li>
-        <li><p><strong>Descadastro com “SAIR” e exclusão a pedido.</strong> Quem responde “SAIR” deixa de receber envios automaticamente, e qualquer contato pode pedir a exclusão dos próprios dados. <a href="exclusao-de-dados.html">Veja como</a>.</p></li>
-        <li><p><strong>Sem venda de dados.</strong> Não vendemos dados pessoais e não os usamos para publicidade de terceiros.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="faq" class="section-alt" aria-labelledby="faq-title">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Perguntas frequentes</span>
-        <h2 id="faq-title">Dúvidas comuns</h2>
+      <div class="split-axis">
+        <div class="split-head">
+          <span class="eyebrow">Segurança e privacidade</span>
+          <h2 id="seguranca-title">Os dados dos seus clientes tratados com cuidado</h2>
+          <p>A Wita trata os dados das conversas em nome da sua empresa, seguindo a Lei Geral de Proteção de Dados (LGPD) e as políticas da Meta para a plataforma do WhatsApp Business.</p>
+          <p><a href="privacidade.html">Leia a Política de Privacidade</a></p>
+        </div>
+        <ul class="checklist">
+          <li><p><strong>Conformidade com a LGPD.</strong> Tratamos dados apenas para as finalidades do atendimento e respeitamos os direitos de acesso, correção e exclusão.</p></li>
+          <li><p><strong>Conversas não treinam modelos de terceiros.</strong> As mensagens são processadas só para gerar a resposta do atendimento.</p></li>
+          <li><p><strong>Proteção no armazenamento.</strong> Servidores com controle de acesso, criptografia em trânsito e registro de acessos.</p></li>
+          <li><p><strong>API oficial como caminho principal.</strong> A operação comercial recomendada usa a API oficial do WhatsApp Business (WhatsApp Business Platform), em conformidade com as políticas da Meta.</p></li>
+          <li><p><strong>Descadastro com “SAIR” e exclusão a pedido.</strong> Quem responde “SAIR” deixa de receber envios automaticamente, e qualquer contato pode pedir a exclusão dos próprios dados. <a href="exclusao-de-dados.html">Veja como</a>.</p></li>
+          <li><p><strong>Sem venda de dados.</strong> Não vendemos dados pessoais e não os usamos para publicidade de terceiros.</p></li>
+        </ul>
       </div>
-      <div class="faq">
-        <details>
-          <summary>Preciso trocar meu número de WhatsApp?</summary>
-          <p>Não necessariamente. Você conecta um número da própria empresa pelo cadastro incorporado da Meta. O número precisa estar disponível para uso na API oficial do WhatsApp Business. Se ele estiver ativo no aplicativo WhatsApp Business, a Meta orienta como fazer a migração.</p>
-        </details>
-        <details>
-          <summary>A Wita usa a API oficial do WhatsApp?</summary>
-          <p>Sim. A API oficial do WhatsApp Business (WhatsApp Business Platform) é o caminho principal e recomendado para operação em produção, com modelos aprovados, webhooks assinados e conformidade com as políticas da Meta. Para testes internos e validação inicial, o painel também oferece conexão opcional por QR Code, sujeita às limitações do aplicativo.</p>
-        </details>
-        <details>
-          <summary>A assistente responde sozinha o tempo todo?</summary>
-          <p>Ela responde apenas o que foi configurado para responder. O cliente pode pedir um atendente humano a qualquer momento, e a equipe pode assumir qualquer conversa quando quiser.</p>
-        </details>
-        <details>
-          <summary>Posso enviar mensagens em massa?</summary>
-          <p>Mensagens iniciadas pela empresa só podem ser enviadas com modelos aprovados pela Meta e para contatos que concordaram em recebê-las. A Wita não deve ser usada para spam, e quem responde “SAIR” deixa de receber envios.</p>
-        </details>
-        <details>
-          <summary>As conversas são usadas para treinar inteligência artificial?</summary>
-          <p>Não. As mensagens são processadas apenas para gerar a resposta do atendimento e não são usadas para treinar modelos de terceiros.</p>
-        </details>
-        <details>
-          <summary>Como um contato pede a exclusão dos próprios dados?</summary>
-          <p>Basta enviar “EXCLUIR MEUS DADOS” no mesmo número em que foi atendido. As instruções completas estão na página de exclusão de dados.</p>
-        </details>
+
+      <div id="faq" class="faq-band" aria-labelledby="faq-title">
+        <div class="split-axis">
+          <div class="split-head">
+            <span class="eyebrow">Perguntas frequentes</span>
+            <h2 id="faq-title">Dúvidas comuns</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Preciso trocar meu número de WhatsApp?</summary>
+              <p>Não necessariamente. Você conecta um número da própria empresa pelo cadastro incorporado da Meta. O número precisa estar disponível para uso na API oficial do WhatsApp Business. Se ele estiver ativo no aplicativo WhatsApp Business, a Meta orienta como fazer a migração.</p>
+            </details>
+            <details>
+              <summary>A Wita usa a API oficial do WhatsApp?</summary>
+              <p>Sim. A API oficial do WhatsApp Business (WhatsApp Business Platform) é o caminho principal e recomendado para operação em produção, com modelos aprovados, webhooks assinados e conformidade com as políticas da Meta. Para testes internos e validação inicial, o painel também oferece conexão opcional por QR Code, sujeita às limitações do aplicativo.</p>
+            </details>
+            <details>
+              <summary>A assistente responde sozinha o tempo todo?</summary>
+              <p>Ela responde apenas o que foi configurado para responder. O cliente pode pedir um atendente humano a qualquer momento, e a equipe pode assumir qualquer conversa quando quiser.</p>
+            </details>
+            <details>
+              <summary>Posso enviar mensagens em massa?</summary>
+              <p>Mensagens iniciadas pela empresa só podem ser enviadas com modelos aprovados pela Meta e para contatos que concordaram em recebê-las. A Wita não deve ser usada para spam, e quem responde “SAIR” deixa de receber envios.</p>
+            </details>
+            <details>
+              <summary>As conversas são usadas para treinar inteligência artificial?</summary>
+              <p>Não. As mensagens são processadas apenas para gerar a resposta do atendimento e não são usadas para treinar modelos de terceiros.</p>
+            </details>
+            <details>
+              <summary>Como um contato pede a exclusão dos próprios dados?</summary>
+              <p>Basta enviar “EXCLUIR MEUS DADOS” no mesmo número em que foi atendido. As instruções completas estão na página de exclusão de dados.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contato" aria-labelledby="contato-title">
+  <section id="contato" class="section-closing" aria-labelledby="contato-title">
     <div class="container">
       <div class="contact-box">
-        <span class="eyebrow">Implantação</span>
-        <h2 id="contato-title">Implantação acompanhada pela CW Automações</h2>
-        <p>Atendemos novas empresas com acompanhamento direto na configuração do número oficial, dos documentos e das filas da equipe. Experimente o assistente agora mesmo ou acesse o painel.</p>
+        <div class="contact-copy">
+          <span class="eyebrow">Implantação</span>
+          <h2 id="contato-title">Implantação acompanhada pela CW Automações</h2>
+          <p>Acompanhamento direto na configuração do número oficial, dos documentos da base e das filas da equipe. Teste o assistente agora ou acesse o painel.</p>
+        </div>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="#chat" data-abrir-chat>Testar o assistente agora</a>
-          <a class="btn btn-ghost" href="https://wita.onrender.com/" rel="noopener">Acessar o app</a>
+          <a class="btn btn-inverted" href="#chat" data-abrir-chat>Testar o assistente agora</a>
+          <a class="link-inverted" href="https://wita.onrender.com/" rel="noopener">Acessar o app →</a>
         </div>
       </div>
     </div>
@@ -251,7 +355,7 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261204-2" defer></script>
-<script src="assets/chat.js?v=20261204-2" defer></script>
+<script src="assets/site.js?v=20261204-3" defer></script>
+<script src="assets/chat.js?v=20261204-3" defer></script>
 </body>
 </html>
