@@ -34,4 +34,17 @@
 
   var year = document.querySelectorAll('[data-year]');
   for (var i = 0; i < year.length; i++) year[i].textContent = new Date().getFullYear();
+
+  // Mantém o botão flutuante discreto enquanto o CTA principal do hero estiver visível
+  var hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    var syncFab = function (heroVisible) {
+      var fab = document.querySelector('.wc-fab');
+      if (fab) fab.classList.toggle('is-hidden-hero', heroVisible);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0]) syncFab(entries[0].isIntersecting);
+    }, { threshold: 0.25 });
+    io.observe(hero);
+  }
 })();

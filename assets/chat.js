@@ -33,7 +33,7 @@
   var log = el('div', 'wc-log');
   log.setAttribute('aria-live', 'polite');
   var chips = el('div', 'wc-chips');
-  ['Como funciona o atendimento no WhatsApp?', 'Quando a conversa passa para a equipe?', 'Como o assistente consulta os documentos?'].forEach(function (q) {
+  ['Como funciona o atendimento?', 'Como passa para a equipe?'].forEach(function (q) {
     var b = el('button', 'wc-chip', q); b.type = 'button'; b.onclick = function () { send(q); }; chips.appendChild(b);
   });
   var form = el('form', 'wc-form');
