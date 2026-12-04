@@ -202,8 +202,8 @@ p { margin: 0 0 1em; }
 }
 
 /* Seções */
-section { padding: 68px 0; }
-@media (min-width: 720px) { section { padding: 92px 0; } }
+main > section { padding: 68px 0; }
+@media (min-width: 720px) { main > section { padding: 92px 0; } }
 .section-alt {
   background: var(--bg-alt);
   border-top: 1px solid var(--border);
@@ -398,6 +398,7 @@ section { padding: 68px 0; }
 .wc-box {
   position: fixed; right: 18px; bottom: 18px; z-index: 51;
   width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 36px));
+  padding: 0;
   display: flex; flex-direction: column;
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: var(--radius-panel);
@@ -405,6 +406,7 @@ section { padding: 68px 0; }
 }
 .wc-box[hidden], .wc-fab[hidden], .wc-chips[hidden] { display: none; }
 .wc-head {
+  flex-shrink: 0;
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   padding: 12px 14px; background: var(--brand-bg); color: var(--brand-ink);
 }
@@ -421,7 +423,7 @@ section { padding: 68px 0; }
 }
 .wc-new:hover { background: rgba(250, 248, 241, .12); }
 .wc-log {
-  flex: 1; overflow-y: auto; padding: 14px;
+  flex: 1; min-height: 0; overflow-y: auto; padding: 14px;
   display: flex; flex-direction: column; gap: 8px; background: var(--bg-alt);
 }
 .wc-msg {
@@ -442,13 +444,14 @@ section { padding: 68px 0; }
 }
 .wc-erro { opacity: .65; }
 .wc-typing { opacity: .75; font-style: italic; }
-.wc-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: var(--bg-alt); }
+.wc-chips { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: var(--bg-alt); }
 .wc-chip {
   border: 1px solid var(--input-line); background: var(--surface); color: var(--text);
   border-radius: var(--radius); padding: 6px 10px; font-size: 13px; cursor: pointer; font-family: inherit;
 }
 .wc-chip:hover { border-color: var(--brand); background: var(--brand-soft); }
 .wc-form {
+  flex-shrink: 0;
   display: flex; gap: 8px; padding: 10px 12px;
   border-top: 1px solid var(--border); background: var(--surface);
 }
